@@ -1,4 +1,5 @@
 import { CONFLICTS } from '../data/conflicts.js';
+import { buildSatiricalReading } from '../data/satireJokes.js';
 
 const US_PRESIDENTS = [
   { name: 'William McKinley', party: 'Republicano', start: '1897-03-04T17:00:00Z', end: '1901-09-14T06:15:00Z' },
@@ -26,103 +27,9 @@ const US_PRESIDENTS = [
   { name: 'Donald Trump', party: 'Republicano', start: '2025-01-20T17:00:01Z', end: '2029-01-20T17:00:00Z' },
 ];
 
-const TACTICAL_HOUSES = [
-  {
-    house: 'Casa I',
-    range: '00:00 – 01:59',
-    ascendant: 'Sigilo Nocturno (F-117 Nighthawk)',
-    prediction:
-      'Naciste en la hora predilecta del Pentágono para cruzar fronteras sin aparecer en el radar. Tomas decisiones importantes de madrugada y avisas al día siguiente.',
-  },
-  {
-    house: 'Casa II',
-    range: '02:00 – 03:59',
-    ascendant: 'Hora H de Madrugada (Misil Tomahawk)',
-    prediction:
-      'Tu ascendente vibra con teléfonos rojos sonando a las tres de la mañana. Tienes energía repentina cuando el resto del planeta intenta dormir.',
-  },
-  {
-    house: 'Casa III',
-    range: '04:00 – 05:59',
-    ascendant: 'Desembarco al Alba (Flota Anfibia)',
-    prediction:
-      'Primeras luces en la playa y café negro en el centro de mando. Cuando los demás recién se despiertan, tú ya instalaste tres bases operativas.',
-  },
-  {
-    house: 'Casa IV',
-    range: '06:00 – 07:59',
-    ascendant: 'Briefing Clasificado (Carpeta Top Secret)',
-    prediction:
-      'Llegaste al mundo a la hora en que la CIA entrega el resumen matutino en la Casa Blanca. Analizas demasiado cada mensaje antes de desayunar.',
-  },
-  {
-    house: 'Casa V',
-    range: '08:00 – 09:59',
-    ascendant: 'Campana de Wall Street (Complejo Industrial)',
-    prediction:
-      'Tu nacimiento coincidió con la apertura bursátil de contratistas de defensa. Ves oportunidades estratégicas donde otros solo ven caos.',
-  },
-  {
-    house: 'Casa VI',
-    range: '10:00 – 11:59',
-    ascendant: 'Comité del Senado (Presupuesto Extraordinario)',
-    prediction:
-      'Energía de aprobación bipartidista exprés: cuando te propones un gasto grande, nadie en tu entorno logra vetarte el presupuesto.',
-  },
-  {
-    house: 'Casa VII',
-    range: '12:00 – 13:59',
-    ascendant: 'Rueda de Prensa ("Precisión Quirúrgica")',
-    prediction:
-      'Dominas el arte de señalar mapas con puntero láser y explicar cualquier desastre personal usando eufemismos diplomáticos impecables.',
-  },
-  {
-    house: 'Casa VIII',
-    range: '14:00 – 15:59',
-    ascendant: 'Veto en la ONU (Mano Levantada)',
-    prediction:
-      'Crees profundamente en la democracia de tu grupo de amigos, hasta que votan algo que no te gusta y ejerces tu derecho a veto permanente.',
-  },
-  {
-    house: 'Casa IX',
-    range: '16:00 – 17:59',
-    ascendant: 'Orden Ejecutiva Vespertina',
-    prediction:
-      'No pides permiso al Congreso: firmas tus propias resoluciones un viernes a las cinco de la tarde para que nadie alcance a reclamar.',
-  },
-  {
-    house: 'Casa X',
-    range: '18:00 – 19:59',
-    ascendant: 'Prime Time Infrarrojo (Cadena Nacional)',
-    prediction:
-      'Naciste en horario estelar de noticiero: tus dramas tienen producción cinematográfica y cobertura en directo las 24 horas.',
-  },
-  {
-    house: 'Casa XI',
-    range: '20:00 – 21:59',
-    ascendant: 'Sala de Situación (Satélite Geoestacionario)',
-    prediction:
-      'Monitoreas tres conversaciones al mismo tiempo desde las sombras con memoria fotográfica digna de archivos que se desclasificarán en 50 años.',
-  },
-  {
-    house: 'Casa XII',
-    range: '22:00 – 23:59',
-    ascendant: 'Vuelo Transoceánico (Bombardero B-2 Spirit)',
-    prediction:
-      'Recorres distancias emocionales larguísimas sin hacer escalas, apareces cuando nadie te espera y regresas a tu base en completo silencio.',
-  },
-];
-
 function getDayOfYear(month, day) {
   const daysInMonths = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
   return (daysInMonths[month - 1] || 0) + day;
-}
-
-function getTimeBandName(hour) {
-  if (hour < 6) return 'Madrugada (00:00–05:59)';
-  if (hour < 12) return 'Mañana (06:00–11:59)';
-  if (hour < 18) return 'Tarde (12:00–17:59)';
-  return 'Noche (18:00–23:59)';
 }
 
 function formatMonthDayEs(dateObj) {
@@ -138,11 +45,40 @@ function formatMonthDayEs(dateObj) {
 }
 
 /**
- * Calcula la Carta Astral Bélica.
- * Si en el año de nacimiento hubo varias operaciones activas, divide las franjas
- * de meses hacia el inicio de operación más cercano y suma un plus por la franja
- * horaria ingresada por el usuario.
+ * Afina el Ministro de Guerra/Defensa, Secretario de Estado o Senador clave
+ * exactamente para el año de nacimiento en guerras largas que abarcaron varios gabinetes.
  */
+function resolvePowerFigureByYear(year, conflict) {
+  const startYear = new Date(conflict.start).getUTCFullYear();
+  const endYear = new Date(conflict.end).getUTCFullYear();
+  const spansMultipleCabinets = endYear - startYear >= 4 || (conflict.keyFigure && conflict.keyFigure.includes('/'));
+
+  if (conflict.keyFigure && !spansMultipleCabinets) {
+    return conflict.keyFigure;
+  }
+
+  if (year >= 1912 && year <= 1920) return 'Robert Lansing (Sec. de Estado) · Newton D. Baker (Guerra)';
+  if (year >= 1921 && year <= 1928) return 'Frank B. Kellogg (Sec. de Estado) · Sen. William Borah';
+  if (year >= 1929 && year <= 1933) return 'Henry L. Stimson (Sec. de Estado)';
+  if (year >= 1934 && year <= 1940) return 'Cordell Hull (Sec. de Estado) · Sen. Gerald Nye';
+  if (year >= 1955 && year <= 1960) return 'John Foster Dulles (Sec. de Estado) · Sen. Lyndon B. Johnson';
+  if (year >= 1961 && year <= 1968) return 'Robert McNamara (Sec. de Defensa) · Sen. J. William Fulbright';
+  if (year >= 1969 && year <= 1975) return 'Henry Kissinger (Estado) · Melvin Laird (Sec. de Defensa)';
+  if (year >= 1981 && year <= 1988) return 'Caspar Weinberger (Sec. de Defensa) · George Shultz';
+  if (year >= 1991 && year <= 1992) return 'Dick Cheney (Sec. de Defensa) · James Baker';
+  if (year >= 1993 && year <= 1996) return 'William Perry (Sec. de Defensa) · Sen. Bob Dole';
+  if (year >= 1997 && year <= 2000) return 'Madeleine Albright (Estado) · William Cohen (Defensa)';
+  if (year >= 2001 && year <= 2006) return 'Donald Rumsfeld (Sec. de Defensa) · Dick Cheney';
+  if (year >= 2007 && year <= 2010) return 'Robert Gates (Sec. de Defensa) · Sen. John McCain';
+  if (year >= 2011 && year <= 2013) return 'Hillary Clinton (Estado) · Leon Panetta (Sec. de Defensa)';
+  if (year >= 2014 && year <= 2016) return 'Ash Carter (Sec. de Defensa) · John Kerry (Estado)';
+  if (year >= 2017 && year <= 2020) return 'Jim Mattis (Sec. de Defensa) · Sen. Lindsey Graham';
+  if (year >= 2021 && year <= 2024) return 'Lloyd Austin (Sec. de Defensa) · Antony Blinken';
+  if (year >= 2025) return 'Pete Hegseth (Sec. de Defensa) · Marco Rubio (Estado)';
+
+  return conflict.keyFigure || 'Departamento de Defensa · Comité del Senado';
+}
+
 export function calculateWarHoroscope({ birthDate, birthTime = '12:00', offsetHours = -3 }) {
   if (!birthDate) return null;
 
@@ -159,7 +95,6 @@ export function calculateWarHoroscope({ birthDate, birthTime = '12:00', offsetHo
   const yearStartMs = Date.UTC(year, 0, 1, 0, 0, 0);
   const yearEndMs = Date.UTC(year, 11, 31, 23, 59, 59);
 
-  // Todas las operaciones presentes durante ese año de nacimiento
   const yearConflicts = CONFLICTS.filter((c) => {
     const startMs = Date.parse(c.start);
     const endMs = Date.parse(c.end);
@@ -185,10 +120,9 @@ export function calculateWarHoroscope({ birthDate, birthTime = '12:00', offsetHo
 
   const birthDOY = getDayOfYear(month, day);
   const userMinutes = hour * 60 + minute;
-  const userQuadrant = Math.floor(hour / 6); // 0: madrugada, 1: mañana, 2: tarde, 3: noche
+  const userQuadrant = Math.floor(hour / 6);
 
-  // Puntuar cada operación del año dividiendo las franjas de meses al inicio más cercano
-  // + un plus según la franja horaria ingresada.
+  // División por franjas de meses al inicio más cercano + plus silencioso según la hora ingresada
   const scoredCandidates = candidates.map((c) => {
     const startDate = new Date(c.start);
     const opStartYear = startDate.getUTCFullYear();
@@ -200,33 +134,26 @@ export function calculateWarHoroscope({ birthDate, birthTime = '12:00', offsetHo
     const opDOY = getDayOfYear(opStartMonth, opStartDay);
     const startedThisYear = opStartYear === year;
 
-    // 1. Distancia de franja de meses al inicio más cercano (0..182.5 días)
     const rawDiffDays = Math.abs(birthDOY - opDOY);
     const monthBandDist = startedThisYear ? rawDiffDays : Math.min(rawDiffDays, 365 - rawDiffDays);
     const monthScore = Math.max(0, 100 - (monthBandDist / 182.5) * 100);
 
-    // Pequeño anclaje extra si nació exactamente mientras transcurría una operación iniciada ese mismo año
     const startMs = Date.parse(c.start);
     const endMs = Date.parse(c.end);
     const isStrictlyInside = birthUtcMs >= startMs && birthUtcMs <= endMs;
     const acuteSameYearBonus = startedThisYear && isStrictlyInside ? 14 : isStrictlyInside ? 4 : 0;
 
-    // 2. Plus por franja horaria del usuario (hasta +28 puntos)
     const opMinutes = opStartHour * 60 + opStartMin;
     const circularMinDiff = Math.min(Math.abs(userMinutes - opMinutes), 1440 - Math.abs(userMinutes - opMinutes));
-    const proximityBonus = (1 - circularMinDiff / 720) * 20; // 0..20 pts por cercanía horaria exacta
+    const proximityBonus = (1 - circularMinDiff / 720) * 20;
     const opQuadrant = Math.floor(opStartHour / 6);
-    const quadrantBonus = userQuadrant === opQuadrant ? 8 : 0; // +8 pts extra si coincide la misma franja del día
+    const quadrantBonus = userQuadrant === opQuadrant ? 8 : 0;
     const timeBonus = proximityBonus + quadrantBonus;
 
     return {
       conflict: c,
       totalScore: monthScore + acuteSameYearBonus + timeBonus,
-      monthBandDist,
-      timeBonus,
       opStartFormatted: formatMonthDayEs(startDate),
-      opTimeBand: getTimeBandName(opStartHour),
-      sameTimeQuadrant: userQuadrant === opQuadrant,
     };
   });
 
@@ -243,27 +170,38 @@ export function calculateWarHoroscope({ birthDate, birthTime = '12:00', offsetHo
       return birthUtcMs >= s && birthUtcMs <= e;
     }) || { name: primaryConflict.president.split('/')[0].trim(), party: 'Histórico' };
 
-  const houseIndex = Math.min(11, Math.max(0, Math.floor(hour / 2)));
-  const tacticalHouse = TACTICAL_HOUSES[houseIndex];
+  // En Vietnam antes de agosto 1964 (Golfo de Tonkín) o después de su derogación en 1971 no regía voto activo del Congreso
+  let approvedByCongress = Boolean(primaryConflict.approvedByCongress);
+  if (primaryConflict.id === 'guerra-de-vietnam-1955' && year < 1964) {
+    approvedByCongress = false;
+  }
+
+  // Ascendente: El Congreso (si fue aprobado por el Congreso) o el Presidente en ejercicio (si actuó por su cuenta)
+  const politicalAscendant = approvedByCongress
+    ? `El Congreso de EE. UU. (junto a ${sittingPresident.name})`
+    : `${sittingPresident.name} (sin aprobación del Congreso)`;
+
+  // Franja política: Ministro de Guerra / Defensa / Estado o Senador clave de la época
+  const powerFranja = resolvePowerFigureByYear(year, primaryConflict);
+
+  // Muchos más chistes deterministas para Tu Signo Bélico
+  const satireReading = buildSatiricalReading({
+    year,
+    month,
+    day,
+    hour,
+    minute,
+    approvedByCongress,
+  });
 
   const degSolar = ((day * 11 + hour * 15 + minute) % 360).toFixed(1);
   const degAsc = ((month * 29 + hour * 14 + minute * 3) % 360).toFixed(1);
-
-  const allCountriesSet = new Set();
-  candidates.forEach((c) => {
-    c.country
-      .split(/,| y | e |\//)
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .forEach((name) => allCountriesSet.add(name));
-  });
 
   return {
     input: {
       birthDate,
       birthYear: year,
       birthTime: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
-      userTimeBand: getTimeBandName(hour),
       formattedBirthDate: new Intl.DateTimeFormat('es-ES', {
         day: 'numeric',
         month: 'long',
@@ -273,16 +211,15 @@ export function calculateWarHoroscope({ birthDate, birthTime = '12:00', offsetHo
     },
     primaryConflict,
     otherYearConflicts,
-    simultaneousCountries: Array.from(allCountriesSet),
     sittingPresident,
-    tacticalHouse,
+    approvedByCongress,
+    politicalAscendant,
+    powerFranja,
+    satireReading,
     isNearestFallback,
     matchInfo: {
       yearTotalOperations: candidates.length,
       opStartFormatted: winner.opStartFormatted,
-      opTimeBand: winner.opTimeBand,
-      timeBonusApplied: Math.round(winner.timeBonus),
-      sameTimeQuadrant: winner.sameTimeQuadrant,
     },
     astroCoords: {
       solarDegree: `${degSolar}°`,

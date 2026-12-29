@@ -12,6 +12,9 @@
 export const CONFLICTS = [
   {
     id: 'hispano-estadounidense-1898',
+    verb: 'atacaba',
+    approvedByCongress: true,
+    keyFigure: 'Russell A. Alger (Sec. de Guerra) · Sen. Henry Cabot Lodge',
     country: 'Cuba, Puerto Rico y Filipinas',
     flag: '🇨🇺',
     region: 'Caribe y Pacífico',
@@ -34,6 +37,9 @@ export const CONFLICTS = [
   },
   {
     id: 'filipinas-1899',
+    verb: 'atacaba',
+    approvedByCongress: true,
+    keyFigure: 'Elihu Root (Sec. de Guerra) · Sen. Albert J. Beveridge',
     country: 'Filipinas',
     flag: '🇵🇭',
     region: 'Sudeste Asiático',
@@ -56,6 +62,9 @@ export const CONFLICTS = [
   },
   {
     id: 'china-boxers-1900',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'John Hay (Sec. de Estado) · Elihu Root (Sec. de Guerra)',
     country: 'China',
     flag: '🇨🇳',
     region: 'Asia Oriental',
@@ -78,6 +87,9 @@ export const CONFLICTS = [
   },
   {
     id: 'panama-canal-1903',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'John Hay (Sec. de Estado) · Sen. John Tyler Morgan',
     country: 'Panamá / Colombia',
     flag: '🇵🇦',
     region: 'Centroamérica',
@@ -100,6 +112,9 @@ export const CONFLICTS = [
   },
   {
     id: 'cuba-segunda-ocupacion-1906',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'William H. Taft (Sec. de Guerra)',
     country: 'Cuba',
     flag: '🇨🇺',
     region: 'Caribe',
@@ -122,6 +137,9 @@ export const CONFLICTS = [
   },
   {
     id: 'nicaragua-bananeras-1912',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'Philander C. Knox / Henry L. Stimson (Sec. de Estado)',
     country: 'Nicaragua',
     flag: '🇳🇮',
     region: 'Centroamérica',
@@ -144,6 +162,9 @@ export const CONFLICTS = [
   },
   {
     id: 'mexico-veracruz-1914',
+    verb: 'atacaba',
+    approvedByCongress: true,
+    keyFigure: 'Josephus Daniels (Marina) · Lindley Garrison (Sec. de Guerra)',
     country: 'México',
     flag: '🇲🇽',
     region: 'Norteamérica',
@@ -166,6 +187,9 @@ export const CONFLICTS = [
   },
   {
     id: 'haiti-ocupacion-1915',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'Robert Lansing (Sec. de Estado) · Sen. Medill McCormick',
     country: 'Haití',
     flag: '🇭🇹',
     region: 'Caribe',
@@ -188,6 +212,9 @@ export const CONFLICTS = [
   },
   {
     id: 'mexico-pershing-1916',
+    verb: 'atacaba',
+    approvedByCongress: true,
+    keyFigure: 'Newton D. Baker (Sec. de Guerra)',
     country: 'México',
     flag: '🇲🇽',
     region: 'Norteamérica',
@@ -210,6 +237,9 @@ export const CONFLICTS = [
   },
   {
     id: 'dominicana-ocupacion-1916',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'Robert Lansing (Sec. de Estado) · Josephus Daniels (Marina)',
     country: 'República Dominicana',
     flag: '🇩🇴',
     region: 'Caribe',
@@ -232,6 +262,9 @@ export const CONFLICTS = [
   },
   {
     id: 'primera-guerra-mundial-1917',
+    verb: 'atacaba a',
+    approvedByCongress: true,
+    keyFigure: 'Newton D. Baker (Sec. de Guerra) · Sen. Henry Cabot Lodge',
     country: 'Alemania y Potencias Centrales',
     flag: '🇩🇪',
     region: 'Europa Occidental',
@@ -254,6 +287,9 @@ export const CONFLICTS = [
   },
   {
     id: 'rusia-oso-polar-1918',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'Robert Lansing (Sec. de Estado) · Newton D. Baker (Guerra)',
     country: 'Rusia',
     flag: '🇷🇺',
     region: 'Eurasia / Ártico',
@@ -276,6 +312,9 @@ export const CONFLICTS = [
   },
   {
     id: 'china-yangtse-1922',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'Henry L. Stimson / Cordell Hull (Sec. de Estado)',
     country: 'China',
     flag: '🇨🇳',
     region: 'Asia Oriental',
@@ -298,6 +337,9 @@ export const CONFLICTS = [
   },
   {
     id: 'segunda-guerra-mundial-1941',
+    verb: 'atacaba a',
+    approvedByCongress: true,
+    keyFigure: 'Henry L. Stimson (Sec. de Guerra) · Gen. George Marshall',
     country: 'Japón, Alemania e Italia',
     flag: '🇯🇵',
     region: 'Pacífico, Europa y Norte de África',
@@ -320,6 +362,9 @@ export const CONFLICTS = [
   },
   {
     id: 'china-corea-posguerra-1945',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'James Forrestal (Sec. de Defensa) · George Marshall',
     country: 'China y Corea',
     flag: '🇰🇷',
     region: 'Asia Oriental',
@@ -342,6 +387,9 @@ export const CONFLICTS = [
   },
   {
     id: 'grecia-doctrina-truman-1947',
+    verb: 'intervenía en',
+    approvedByCongress: true,
+    keyFigure: 'Dean Acheson (Sec. de Estado) · Sen. Arthur Vandenberg',
     country: 'Grecia',
     flag: '🇬🇷',
     region: 'Mediterráneo Oriental',
@@ -364,6 +412,9 @@ export const CONFLICTS = [
   },
   {
     id: 'filipinas-huk-1949',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'Robert A. Lovett (Sec. de Defensa) · Dean Acheson',
     country: 'Filipinas',
     flag: '🇵🇭',
     region: 'Sudeste Asiático',
@@ -386,6 +437,9 @@ export const CONFLICTS = [
   },
   {
     id: 'guerra-de-corea-1950',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Dean Acheson (Estado) · George Marshall (Sec. de Defensa)',
     country: 'Corea del Norte y Corea del Sur',
     flag: '🇰🇵',
     region: 'Asia Oriental',
@@ -408,6 +462,9 @@ export const CONFLICTS = [
   },
   {
     id: 'iran-ajax-1953',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'John Foster Dulles (Estado) · Allen Dulles (CIA)',
     country: 'Irán',
     flag: '🇮🇷',
     region: 'Medio Oriente',
@@ -430,6 +487,9 @@ export const CONFLICTS = [
   },
   {
     id: 'guatemala-pbsuccess-1954',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'John Foster Dulles (Estado) · Allen Dulles (CIA)',
     country: 'Guatemala',
     flag: '🇬🇹',
     region: 'Centroamérica',
@@ -452,6 +512,9 @@ export const CONFLICTS = [
   },
   {
     id: 'taiwan-indochina-1954',
+    verb: 'intervenía en',
+    approvedByCongress: true,
+    keyFigure: 'John Foster Dulles (Estado) · Charles E. Wilson (Defensa)',
     country: 'China y Vietnam',
     flag: '🇨🇳',
     region: 'Asia Oriental y Sudeste Asiático',
@@ -474,6 +537,9 @@ export const CONFLICTS = [
   },
   {
     id: 'guerra-de-vietnam-1955',
+    verb: 'atacaba',
+    approvedByCongress: true,
+    keyFigure: 'Robert McNamara (Sec. de Defensa) · Henry Kissinger',
     country: 'Vietnam',
     flag: '🇻🇳',
     region: 'Sudeste Asiático',
@@ -496,6 +562,9 @@ export const CONFLICTS = [
   },
   {
     id: 'libano-blue-bat-1958',
+    verb: 'intervenía en',
+    approvedByCongress: true,
+    keyFigure: 'John Foster Dulles (Estado) · Neil McElroy (Sec. de Defensa)',
     country: 'Líbano',
     flag: '🇱🇧',
     region: 'Medio Oriente',
@@ -518,6 +587,9 @@ export const CONFLICTS = [
   },
   {
     id: 'cuba-bahia-cochinos-1961',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Allen Dulles (CIA) · Robert McNamara (Sec. de Defensa)',
     country: 'Cuba',
     flag: '🇨🇺',
     region: 'Caribe',
@@ -540,6 +612,9 @@ export const CONFLICTS = [
   },
   {
     id: 'laos-guerra-secreta-1964',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Robert McNamara (Sec. de Defensa) · Sen. Stuart Symington',
     country: 'Laos',
     flag: '🇱🇦',
     region: 'Sudeste Asiático',
@@ -562,6 +637,9 @@ export const CONFLICTS = [
   },
   {
     id: 'congo-dragon-rouge-1964',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'Dean Rusk (Sec. de Estado) · Robert McNamara (Defensa)',
     country: 'Rep. Democrática del Congo',
     flag: '🇨🇩',
     region: 'África Central',
@@ -584,6 +662,9 @@ export const CONFLICTS = [
   },
   {
     id: 'dominicana-power-pack-1965',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'Robert McNamara (Defensa) · Sen. J. William Fulbright',
     country: 'República Dominicana',
     flag: '🇩🇴',
     region: 'Caribe',
@@ -606,6 +687,9 @@ export const CONFLICTS = [
   },
   {
     id: 'camboya-menu-freedom-deal-1969',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Henry Kissinger · Melvin Laird (Sec. de Defensa)',
     country: 'Camboya',
     flag: '🇰🇭',
     region: 'Sudeste Asiático',
@@ -628,6 +712,9 @@ export const CONFLICTS = [
   },
   {
     id: 'camboya-mayaguez-1975',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Henry Kissinger (Estado) · James Schlesinger (Defensa)',
     country: 'Camboya',
     flag: '🇰🇭',
     region: 'Sudeste Asiático',
@@ -650,6 +737,9 @@ export const CONFLICTS = [
   },
   {
     id: 'angola-zaire-condor-1975',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'Henry Kissinger (Estado) · Sen. Dick Clark',
     country: 'Angola y Zaire (R.D. Congo)',
     flag: '🇦🇴',
     region: 'África Central y Austral',
@@ -672,6 +762,9 @@ export const CONFLICTS = [
   },
   {
     id: 'afganistan-ciclon-centroamerica-1979',
+    verb: 'intervenía en',
+    approvedByCongress: true,
+    keyFigure: 'Caspar Weinberger (Defensa) · Congresista Charlie Wilson',
     country: 'Afganistán, Nicaragua y El Salvador',
     flag: '🇦🇫',
     region: 'Asia Central y Centroamérica',
@@ -694,6 +787,9 @@ export const CONFLICTS = [
   },
   {
     id: 'iran-eagle-claw-1980',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'Harold Brown (Sec. de Defensa) · Zbigniew Brzezinski',
     country: 'Irán',
     flag: '🇮🇷',
     region: 'Medio Oriente',
@@ -716,6 +812,9 @@ export const CONFLICTS = [
   },
   {
     id: 'libia-sidra-1981',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Caspar Weinberger (Sec. de Defensa) · Alexander Haig',
     country: 'Libia',
     flag: '🇱🇾',
     region: 'Norte de África',
@@ -738,6 +837,9 @@ export const CONFLICTS = [
   },
   {
     id: 'libano-beirut-1982',
+    verb: 'atacaba e intervenía en',
+    approvedByCongress: true,
+    keyFigure: 'Caspar Weinberger (Sec. de Defensa) · George Shultz',
     country: 'Líbano',
     flag: '🇱🇧',
     region: 'Medio Oriente',
@@ -760,6 +862,9 @@ export const CONFLICTS = [
   },
   {
     id: 'granada-urgent-fury-1983',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Caspar Weinberger (Sec. de Defensa) · George Shultz',
     country: 'Granada',
     flag: '🇬🇩',
     region: 'Caribe',
@@ -782,6 +887,9 @@ export const CONFLICTS = [
   },
   {
     id: 'libia-el-dorado-canyon-1986',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Caspar Weinberger (Sec. de Defensa) · George Shultz',
     country: 'Libia',
     flag: '🇱🇾',
     region: 'Norte de África',
@@ -804,6 +912,9 @@ export const CONFLICTS = [
   },
   {
     id: 'iran-praying-mantis-1987',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Frank Carlucci / Caspar Weinberger (Sec. de Defensa)',
     country: 'Irán',
     flag: '🇮🇷',
     region: 'Golfo Pérsico',
@@ -826,6 +937,9 @@ export const CONFLICTS = [
   },
   {
     id: 'panama-causa-justa-1989',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Dick Cheney (Sec. de Defensa) · James Baker (Estado)',
     country: 'Panamá',
     flag: '🇵🇦',
     region: 'Centroamérica',
@@ -848,6 +962,9 @@ export const CONFLICTS = [
   },
   {
     id: 'irak-tormenta-desierto-1991',
+    verb: 'atacaba',
+    approvedByCongress: true,
+    keyFigure: 'Dick Cheney (Sec. de Defensa) · Sen. Sam Nunn',
     country: 'Irak y Kuwait',
     flag: '🇮🇶',
     region: 'Medio Oriente',
@@ -870,6 +987,9 @@ export const CONFLICTS = [
   },
   {
     id: 'irak-zonas-exclusion-1991',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'William Perry / William Cohen (Defensa) · Madeleine Albright',
     country: 'Irak',
     flag: '🇮🇶',
     region: 'Medio Oriente',
@@ -892,6 +1012,9 @@ export const CONFLICTS = [
   },
   {
     id: 'somalia-restore-hope-1992',
+    verb: 'intervenía en',
+    approvedByCongress: true,
+    keyFigure: 'Les Aspin (Sec. de Defensa) · Sen. Robert Byrd',
     country: 'Somalia',
     flag: '🇸🇴',
     region: 'Cuerno de África',
@@ -914,6 +1037,9 @@ export const CONFLICTS = [
   },
   {
     id: 'bosnia-deliberate-force-1994',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'William Perry (Sec. de Defensa) · Sen. Bob Dole',
     country: 'Bosnia y Herzegovina',
     flag: '🇧🇦',
     region: 'Balcanes',
@@ -936,6 +1062,9 @@ export const CONFLICTS = [
   },
   {
     id: 'haiti-uphold-democracy-1994',
+    verb: 'intervenía en',
+    approvedByCongress: false,
+    keyFigure: 'William Perry (Sec. de Defensa) · Warren Christopher',
     country: 'Haití',
     flag: '🇭🇹',
     region: 'Caribe',
@@ -958,6 +1087,9 @@ export const CONFLICTS = [
   },
   {
     id: 'sudan-afganistan-infinite-reach-1998',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'William Cohen (Sec. de Defensa) · Madeleine Albright',
     country: 'Sudán y Afganistán',
     flag: '🇸🇩',
     region: 'África Oriental y Asia Central',
@@ -980,6 +1112,9 @@ export const CONFLICTS = [
   },
   {
     id: 'irak-desert-fox-1998',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'William Cohen (Sec. de Defensa) · Sen. Trent Lott',
     country: 'Irak',
     flag: '🇮🇶',
     region: 'Medio Oriente',
@@ -1002,6 +1137,9 @@ export const CONFLICTS = [
   },
   {
     id: 'yugoslavia-allied-force-1999',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Madeleine Albright (Estado) · William Cohen · Sen. John McCain',
     country: 'Yugoslavia (Serbia y Montenegro)',
     flag: '🇷🇸',
     region: 'Balcanes',
@@ -1024,6 +1162,9 @@ export const CONFLICTS = [
   },
   {
     id: 'afganistan-enduring-freedom-2001',
+    verb: 'atacaba',
+    approvedByCongress: true,
+    keyFigure: 'Donald Rumsfeld / Robert Gates (Defensa) · Sen. John McCain',
     country: 'Afganistán',
     flag: '🇦🇫',
     region: 'Asia Central',
@@ -1046,6 +1187,9 @@ export const CONFLICTS = [
   },
   {
     id: 'yemen-drones-mar-rojo-2002',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Leon Panetta / Lloyd Austin (Defensa) · Sen. Lindsey Graham',
     country: 'Yemen',
     flag: '🇾🇪',
     region: 'Península Arábiga / Mar Rojo',
@@ -1068,6 +1212,9 @@ export const CONFLICTS = [
   },
   {
     id: 'irak-iraqi-freedom-2003',
+    verb: 'atacaba',
+    approvedByCongress: true,
+    keyFigure: 'Donald Rumsfeld (Sec. de Defensa) · Dick Cheney',
     country: 'Irak',
     flag: '🇮🇶',
     region: 'Medio Oriente',
@@ -1090,6 +1237,9 @@ export const CONFLICTS = [
   },
   {
     id: 'pakistan-waziristan-drones-2004',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Leon Panetta (CIA / Defensa) · Sen. Dianne Feinstein',
     country: 'Pakistán',
     flag: '🇵🇰',
     region: 'Asia Meridional',
@@ -1112,6 +1262,9 @@ export const CONFLICTS = [
   },
   {
     id: 'somalia-africom-2007',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Robert Gates / Jim Mattis (Sec. de Defensa)',
     country: 'Somalia',
     flag: '🇸🇴',
     region: 'Cuerno de África',
@@ -1134,6 +1287,9 @@ export const CONFLICTS = [
   },
   {
     id: 'libia-odyssey-dawn-2011',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Hillary Clinton (Estado) · Robert Gates · Sen. John McCain',
     country: 'Libia',
     flag: '🇱🇾',
     region: 'Norte de África',
@@ -1156,6 +1312,9 @@ export const CONFLICTS = [
   },
   {
     id: 'siria-irak-inherent-resolve-2014',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Ash Carter / Jim Mattis / Lloyd Austin (Sec. de Defensa)',
     country: 'Siria e Irak',
     flag: '🇸🇾',
     region: 'Medio Oriente',
@@ -1178,6 +1337,9 @@ export const CONFLICTS = [
   },
   {
     id: 'libia-odyssey-lightning-2016',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Ash Carter (Sec. de Defensa) · Sen. Lindsey Graham',
     country: 'Libia',
     flag: '🇱🇾',
     region: 'Norte de África',
@@ -1200,6 +1362,9 @@ export const CONFLICTS = [
   },
   {
     id: 'yemen-poseidon-archer-2024',
+    verb: 'atacaba',
+    approvedByCongress: false,
+    keyFigure: 'Lloyd Austin / Pete Hegseth (Defensa) · Marco Rubio',
     country: 'Yemen',
     flag: '🇾🇪',
     region: 'Mar Rojo / Península Arábiga',

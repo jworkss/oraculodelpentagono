@@ -59,7 +59,7 @@ export default function App() {
             <AstralRadarWheel
               solarDegree={result?.astroCoords?.solarDegree || 42}
               ascendantDegree={result?.astroCoords?.ascendantDegree || 195}
-              activeFlag={result?.primaryConflict?.flag || '🦅'}
+              activeFlag={result ? '🎯' : '✦'}
               isCalculated={Boolean(result)}
             />
           </div>

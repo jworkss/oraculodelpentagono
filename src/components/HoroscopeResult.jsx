@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, Compass, FileText, Landmark, Sparkles } from 'lucide-react';
+import { Award, FileText, Landmark, Sparkles } from 'lucide-react';
 
 function formatRangeDate(isoString) {
   if (isoString.startsWith('2026-12-31')) return 'Presente';
@@ -21,76 +21,88 @@ export default function HoroscopeResult({ result }) {
     input,
     primaryConflict,
     otherYearConflicts,
-    sittingPresident,
-    tacticalHouse,
+    politicalAscendant,
+    powerFranja,
+    satireReading,
     matchInfo,
   } = result;
 
-  const shortAscendant = tacticalHouse.ascendant.split('(')[0].trim();
+  const actionVerb = primaryConflict.verb || 'atacaba / intervenía en';
 
   return (
     <article className="horoscope-card" aria-live="polite">
-      {/* Encabezado Hero con bandera en segundo plano (marca de agua sutil) */}
       <div className="result-hero-stage">
-        <div className="bg-flag-watermark" aria-hidden="true">
-          {primaryConflict.flag}
-        </div>
-
         <div className="card-date-line">
           ✦ {input.formattedBirthDate} · {input.birthTime} hs ✦
         </div>
 
-        {/* 1. Protagonista inicial: "Cuando naciste, EE. UU..." */}
-        <p className="lead-when-born">Cuando naciste, EE. UU. ejecutaba:</p>
+        {/* Jerarquía 1: Cuando naciste, Estados Unidos atacaba / intervenía: */}
+        <p className="hierarchy-one-lead">
+          Cuando naciste, Estados Unidos {actionVerb}:
+        </p>
 
-        {/* 2. Aún más grande: Nombre de la Operación */}
-        <h2 className="operation-hero-title">{primaryConflict.operation}</h2>
+        {/* Jerarquía 2: País */}
+        <h2 className="hierarchy-two-country">{primaryConflict.country}</h2>
 
-        {/* 3. En segundo plano: Bandera y nombre del país intervenido */}
-        <div className="country-second-plane">
-          <span className="country-flag-subtle" role="img" aria-label={primaryConflict.country}>
-            {primaryConflict.flag}
+        {/* Jerarquía 3: Operación (cambio de tamaño sutil respecto al país) */}
+        <h3 className="hierarchy-three-operation">{primaryConflict.operation}</h3>
+      </div>
+
+      {/* Ascendente (Presidente o Congreso) y Franja (Ministro de Guerra/Defensa o Senador clave) */}
+      <div className="political-pills">
+        <div className="political-pill">
+          <Landmark size={15} />
+          <span>
+            Ascendente: <strong>{politicalAscendant}</strong>
           </span>
-          <span className="country-name-subtle">
-            País intervenido: <strong>{primaryConflict.country}</strong>
+        </div>
+        <div className="political-pill">
+          <Award size={15} />
+          <span>
+            Franja: <strong>{powerFranja}</strong>
           </span>
         </div>
       </div>
 
-      {/* Explicación de franja de meses + plus de franja horaria cuando ese año tuvo varias operaciones */}
       {matchInfo.yearTotalOperations > 1 && (
         <div className="astro-band-match">
           <Sparkles size={14} />
           <span>
-            En <strong>{input.birthYear}</strong> hubo <strong>{matchInfo.yearTotalOperations} operaciones</strong> de EE. UU.: te corresponde esta por tu{' '}
-            <strong>franja de meses más cercana a su inicio ({matchInfo.opStartFormatted})</strong> + plus de tu{' '}
-            <strong>franja horaria ({input.birthTime} hs)</strong>.
+            En <strong>{input.birthYear}</strong> hubo <strong>{matchInfo.yearTotalOperations} operaciones</strong> activas: asignada por tu franja de meses más cercana al inicio ({matchInfo.opStartFormatted}) + tu hora ({input.birthTime}).
           </span>
         </div>
       )}
 
-      {/* Metadatos breves de horóscopo */}
-      <div className="mini-pills">
-        <span className="mini-pill">
-          <Compass size={14} />
-          Ascendente: <strong>{shortAscendant}</strong>
+      {/* Bloque 1: Sátira Horóscopo con muchos más chistes */}
+      <div className="horoscope-satire-section">
+        <span className="section-mini-title">
+          🔮 Tu signo bélico: {primaryConflict.archetype}
         </span>
-        <span className="mini-pill">
-          <Clock size={14} />
-          Franja: <strong>{input.userTimeBand.split(' ')[0]}</strong>
-        </span>
-        <span className="mini-pill">
-          <Landmark size={14} />
-          Casa Blanca: <strong>{sittingPresident.name}</strong>
-        </span>
-      </div>
 
-      {/* Bloque 1: Sátira Horóscopo */}
-      <blockquote className="horoscope-quote">
-        <span className="section-mini-title">🔮 Tu signo bélico ({primaryConflict.archetype})</span>
-        <p>“{primaryConflict.horoscopeSatire}”</p>
-        <small className="house-line">{tacticalHouse.prediction}</small>
-      </blockquote>
+        <p className="main-satire-quote">“{primaryConflict.horoscopeSatire}”</p>
+
+        <div className="jokes-grid">
+          <div className="joke-item">
+            <strong>🏛️ Tu Ascendente Político:</strong>
+            <p>{satireReading.ascendantJoke}</p>
+          </div>
+
+          <div className="joke-item">
+            <strong>💘 Amor y Vínculos:</strong>
+            <p>{satireReading.loveJoke}</p>
+          </div>
+
+          <div className="joke-item">
+            <strong>💸 Dinero y Trabajo:</strong>
+            <p>{satireReading.moneyJoke}</p>
+          </div>
+        </div>
+
+        <div className="astral-extras-bar">
+          <span>✨ <strong>Compatibilidad:</strong> {satireReading.compatibility}</span>
+          <span>🎯 {satireReading.luckyItem}</span>
+        </div>
+      </div>
 
       {/* Bloque 2: Información Histórica Real */}
       <div className="real-history-box">
@@ -107,8 +119,8 @@ export default function HoroscopeResult({ result }) {
 
         {otherYearConflicts.length > 0 && (
           <p className="other-ops-line">
-            <strong>Otras operaciones activas ese año ({input.birthYear}):</strong>{' '}
-            {otherYearConflicts.map((c) => `${c.operation} (${c.country})`).join(' · ')}
+            <strong>Otras operaciones de EE. UU. ese año ({input.birthYear}):</strong>{' '}
+            {otherYearConflicts.map((c) => `${c.country} (${c.operation})`).join(' · ')}
           </p>
         )}
 

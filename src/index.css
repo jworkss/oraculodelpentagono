@@ -243,84 +243,144 @@ body {
 
 .result-hero-stage {
   position: relative;
-  padding: 0.4rem 0 1.2rem;
-}
-
-/* Bandera difuminada en segundo plano (fondo) */
-.bg-flag-watermark {
-  position: absolute;
-  top: 52%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 9.5rem;
-  line-height: 1;
-  opacity: 0.08;
-  filter: blur(1.5px);
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
+  padding: 0.25rem 0 1.15rem;
 }
 
 .card-date-line {
-  position: relative;
-  z-index: 1;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--muted);
   margin-bottom: 0.85rem;
 }
 
-/* 1. Protagonista inicial: "Cuando naciste, EE. UU. ejecutaba:" */
-.lead-when-born {
-  position: relative;
-  z-index: 1;
+/* Jerarquía 1: Cuando naciste, Estados Unidos atacaba / intervenía: */
+.hierarchy-one-lead {
   font-family: var(--font-sans);
-  font-size: clamp(1.15rem, 2.9vw, 1.45rem);
-  font-weight: 700;
+  font-size: clamp(1.42rem, 3.6vw, 1.92rem);
+  font-weight: 800;
+  line-height: 1.2;
   color: #fca5a5;
-  letter-spacing: -0.01em;
-  margin-bottom: 0.45rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.55rem;
 }
 
-/* 2. MÁS GRANDE: Nombre de la Operación */
-.operation-hero-title {
-  position: relative;
-  z-index: 1;
+/* Jerarquía 2: *País* (sutilmente debajo de 1 y sutilmente mayor que 3) */
+.hierarchy-two-country {
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 5.4vw, 3rem);
-  font-weight: 800;
-  line-height: 1.12;
-  background: linear-gradient(180deg, #fffdf9 0%, #f8dfa1 65%, #e5b85c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: 0 8px 30px rgba(229, 184, 92, 0.18);
+  font-style: italic;
+  font-size: clamp(1.32rem, 3.3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff8e7;
+  margin-bottom: 0.38rem;
+}
+
+/* Jerarquía 3: Operación (cambio sutil respecto al País) */
+.hierarchy-three-operation {
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2.85vw, 1.52rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--gold);
+}
+
+/* Pastillas políticas: Ascendente (Congreso / Presidente) y Franja (Ministro / Senador) */
+.political-pills {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
   margin-bottom: 0.95rem;
 }
 
-/* 3. En segundo plano: Bandera y nombre del país intervenido */
-.country-second-plane {
-  position: relative;
-  z-index: 1;
+.political-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.38rem 0.95rem;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.68);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  color: #94a3b8;
-  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(229, 184, 92, 0.28);
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  max-width: 100%;
 }
 
-.country-flag-subtle {
-  font-size: 1.1rem;
-  opacity: 0.85;
+.political-pill svg {
+  color: var(--gold);
+  flex-shrink: 0;
 }
 
-.country-name-subtle strong {
+.political-pill strong {
+  color: var(--gold-soft);
+}
+
+/* Sección ampliada de chistes en Tu Signo Bélico */
+.horoscope-satire-section {
+  margin: 0.6rem 0 1.25rem;
+  padding: 1.3rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(229, 184, 92, 0.08);
+  border: 1px solid rgba(229, 184, 92, 0.3);
+  text-align: left;
+}
+
+.horoscope-satire-section .section-mini-title {
+  text-align: center;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+}
+
+.main-satire-quote {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.32rem;
+  color: #ffffff;
+  line-height: 1.38;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid rgba(229, 184, 92, 0.18);
+}
+
+.jokes-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.joke-item {
+  background: rgba(7, 10, 22, 0.55);
+  border: 1px solid rgba(229, 184, 92, 0.16);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+}
+
+.joke-item strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--gold-soft);
+  margin-bottom: 0.25rem;
+}
+
+.joke-item p {
+  font-size: 0.89rem;
+  color: #e2e8f0;
+  line-height: 1.48;
+}
+
+.astral-extras-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(229, 184, 92, 0.16);
+  font-size: 0.78rem;
   color: #cbd5e1;
-  font-weight: 600;
+  text-align: center;
 }
 
 .astro-band-match {
