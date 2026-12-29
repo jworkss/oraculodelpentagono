@@ -6,7 +6,7 @@
 export const SITE_CONFIG = {
   appName: 'Oráculo del Pentágono',
   tagline: '¿A qué país estaba atacando EE. UU. cuando naciste?',
-  fallbackDomain: 'oraculodelpentagono.com',
+  fallbackDomain: 'jworkss.github.io/oraculodelpentagono',
   githubReady: true,
 };
 
@@ -17,7 +17,7 @@ export function getPublicSiteUrl(includeParams = null) {
   if (!baseUrl && typeof window !== 'undefined') {
     const { hostname, origin, pathname } = window.location;
     if (hostname !== 'localhost' && hostname !== '127.0.0.1') {
-      baseUrl = `${origin}${pathname}`.replace(/\/$/, '');
+      baseUrl = `${origin}${pathname}`.replace(/\/index\.html$/, '').replace(/\/$/, '');
     }
   }
 
