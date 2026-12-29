@@ -34,7 +34,7 @@ export default function ShareStudio({ result }) {
     birthTime: result.input.birthTime,
   });
 
-  const shareText = `🔮 Cuando nací (${result.input.formattedBirthDate}), EE. UU. estaba atacando/interviniendo en ${result.primaryConflict.country} (${result.primaryConflict.operation}). ¿Y cuando naciste tú? Míralo aquí:`;
+  const shareText = `🔮 Cuando nací (${result.input.formattedBirthDate}), EE. UU. ejecutaba: ${result.primaryConflict.operation} (intervención en ${result.primaryConflict.country}). ¿Y cuando naciste tú? Míralo aquí:`;
 
   function notify(msg) {
     setToast(msg);

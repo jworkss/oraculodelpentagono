@@ -1,9 +1,5 @@
 import { CONFLICTS } from '../data/conflicts.js';
 
-/**
- * Presidentes de EE. UU. con fechas exactas de investidura para determinar
- * quién ocupaba el Despacho Oval en el instante exacto del nacimiento.
- */
 const US_PRESIDENTS = [
   { name: 'William McKinley', party: 'Republicano', start: '1897-03-04T17:00:00Z', end: '1901-09-14T06:15:00Z' },
   { name: 'Theodore Roosevelt', party: 'Republicano', start: '1901-09-14T06:15:01Z', end: '1909-03-04T17:00:00Z' },
@@ -30,9 +26,6 @@ const US_PRESIDENTS = [
   { name: 'Donald Trump', party: 'Republicano', start: '2025-01-20T17:00:01Z', end: '2029-01-20T17:00:00Z' },
 ];
 
-/**
- * Las 12 Casas Astrales-Tácticas determinadas por la hora exacta de nacimiento.
- */
 const TACTICAL_HOUSES = [
   {
     house: 'Casa I',
@@ -120,50 +113,35 @@ const TACTICAL_HOUSES = [
   },
 ];
 
-/**
- * Zonas horarias comunes en el mundo hispanohablante y global para ajustar
- * el minuto exacto de nacimiento a UTC y a la hora de Washington D.C.
- */
-export const TIMEZONE_OPTIONS = [
-  { label: 'Argentina / Chile / Uruguay / Brasil (UTC-3)', offsetHours: -3 },
-  { label: 'Bolivia / Venezuela / Caribe / Este EE. UU. (UTC-4)', offsetHours: -4 },
-  { label: 'Colombia / Perú / Ecuador / Panamá (UTC-5)', offsetHours: -5 },
-  { label: 'México (Centro) / Centroamérica (UTC-6)', offsetHours: -6 },
-  { label: 'España (Península) / Europa Central (UTC+1)', offsetHours: 1 },
-  { label: 'Islas Canarias / Reino Unido / UTC (UTC+0)', offsetHours: 0 },
-  { label: 'Pacífico EE. UU. / Tijuana (UTC-8)', offsetHours: -8 },
-];
-
-function getDoctrineByYear(year) {
-  if (year < 1913) return 'Doctrina del Gran Garrote ("Big Stick")';
-  if (year < 1934) return 'Diplomacia del Dólar y Guerras Bananeras';
-  if (year < 1946) return 'Arsenal Global y Hegemonía Atómica';
-  if (year < 1961) return 'Doctrina Truman de Contención';
-  if (year < 1976) return 'Teoría del Dominó y Contrainsurgencia';
-  if (year < 1990) return 'Doctrina Reagan de Guerra por Delegación';
-  if (year < 2001) return 'Intervencionismo Unipolar Post-Guerra Fría';
-  if (year < 2013) return 'Guerra Global contra el Terror';
-  return 'Guerra Híbrida, Drones y Proyección Aeronaval';
+function getDayOfYear(month, day) {
+  const daysInMonths = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  return (daysInMonths[month - 1] || 0) + day;
 }
 
-function formatPentagonTime(utcDate) {
+function getTimeBandName(hour) {
+  if (hour < 6) return 'Madrugada (00:00–05:59)';
+  if (hour < 12) return 'Mañana (06:00–11:59)';
+  if (hour < 18) return 'Tarde (12:00–17:59)';
+  return 'Noche (18:00–23:59)';
+}
+
+function formatMonthDayEs(dateObj) {
   try {
     return new Intl.DateTimeFormat('es-ES', {
-      timeZone: 'America/New_York',
-      year: 'numeric',
+      day: 'numeric',
       month: 'short',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    }).format(utcDate);
+      timeZone: 'UTC',
+    }).format(dateObj);
   } catch {
-    return utcDate.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+    return '';
   }
 }
 
 /**
- * Calcula la Carta Astral Bélica completa a partir de fecha, hora y huso horario.
+ * Calcula la Carta Astral Bélica.
+ * Si en el año de nacimiento hubo varias operaciones activas, divide las franjas
+ * de meses hacia el inicio de operación más cercano y suma un plus por la franja
+ * horaria ingresada por el usuario.
  */
 export function calculateWarHoroscope({ birthDate, birthTime = '12:00', offsetHours = -3 }) {
   if (!birthDate) return null;
@@ -177,47 +155,87 @@ export function calculateWarHoroscope({ birthDate, birthTime = '12:00', offsetHo
   const hour = Number.isNaN(parseInt(hourStr, 10)) ? 12 : parseInt(hourStr, 10);
   const minute = Number.isNaN(parseInt(minStr, 10)) ? 0 : parseInt(minStr, 10);
 
-  // Construimos instante UTC real restando el offset local (local = UTC + offset -> UTC = local - offset)
   const birthUtcMs = Date.UTC(year, month - 1, day, hour, minute, 0) - offsetHours * 3600 * 1000;
-  const birthUtcDate = new Date(birthUtcMs);
+  const yearStartMs = Date.UTC(year, 0, 1, 0, 0, 0);
+  const yearEndMs = Date.UTC(year, 11, 31, 23, 59, 59);
 
-  // Buscar todos los conflictos activos en ese milisegundo exacto
-  const activeConflicts = CONFLICTS.filter((c) => {
+  // Todas las operaciones presentes durante ese año de nacimiento
+  const yearConflicts = CONFLICTS.filter((c) => {
     const startMs = Date.parse(c.start);
     const endMs = Date.parse(c.end);
-    return birthUtcMs >= startMs && birthUtcMs <= endMs;
+    return startMs <= yearEndMs && endMs >= yearStartMs;
   });
 
-  let matchedConflicts = [...activeConflicts];
+  let candidates = [...yearConflicts];
   let isNearestFallback = false;
 
-  // Si la fecha es anterior a abril de 1898 o posterior al rango, buscamos el conflicto más cercano
-  if (matchedConflicts.length === 0) {
+  if (candidates.length === 0) {
     isNearestFallback = true;
     let closest = CONFLICTS[0];
     let minDiff = Infinity;
     for (const c of CONFLICTS) {
-      const startMs = Date.parse(c.start);
-      const endMs = Date.parse(c.end);
-      const diff = Math.min(Math.abs(birthUtcMs - startMs), Math.abs(birthUtcMs - endMs));
+      const diff = Math.min(Math.abs(birthUtcMs - Date.parse(c.start)), Math.abs(birthUtcMs - Date.parse(c.end)));
       if (diff < minDiff) {
         minDiff = diff;
         closest = c;
       }
     }
-    matchedConflicts = [closest];
+    candidates = [closest];
   }
 
-  // Ordenar: mayor intensidad aguda primero; en empate, la operación que inició más recientemente
-  matchedConflicts.sort((a, b) => {
-    if (b.intensity !== a.intensity) return b.intensity - a.intensity;
-    return Date.parse(b.start) - Date.parse(a.start);
+  const birthDOY = getDayOfYear(month, day);
+  const userMinutes = hour * 60 + minute;
+  const userQuadrant = Math.floor(hour / 6); // 0: madrugada, 1: mañana, 2: tarde, 3: noche
+
+  // Puntuar cada operación del año dividiendo las franjas de meses al inicio más cercano
+  // + un plus según la franja horaria ingresada.
+  const scoredCandidates = candidates.map((c) => {
+    const startDate = new Date(c.start);
+    const opStartYear = startDate.getUTCFullYear();
+    const opStartMonth = startDate.getUTCMonth() + 1;
+    const opStartDay = startDate.getUTCDate();
+    const opStartHour = startDate.getUTCHours();
+    const opStartMin = startDate.getUTCMinutes();
+
+    const opDOY = getDayOfYear(opStartMonth, opStartDay);
+    const startedThisYear = opStartYear === year;
+
+    // 1. Distancia de franja de meses al inicio más cercano (0..182.5 días)
+    const rawDiffDays = Math.abs(birthDOY - opDOY);
+    const monthBandDist = startedThisYear ? rawDiffDays : Math.min(rawDiffDays, 365 - rawDiffDays);
+    const monthScore = Math.max(0, 100 - (monthBandDist / 182.5) * 100);
+
+    // Pequeño anclaje extra si nació exactamente mientras transcurría una operación iniciada ese mismo año
+    const startMs = Date.parse(c.start);
+    const endMs = Date.parse(c.end);
+    const isStrictlyInside = birthUtcMs >= startMs && birthUtcMs <= endMs;
+    const acuteSameYearBonus = startedThisYear && isStrictlyInside ? 14 : isStrictlyInside ? 4 : 0;
+
+    // 2. Plus por franja horaria del usuario (hasta +28 puntos)
+    const opMinutes = opStartHour * 60 + opStartMin;
+    const circularMinDiff = Math.min(Math.abs(userMinutes - opMinutes), 1440 - Math.abs(userMinutes - opMinutes));
+    const proximityBonus = (1 - circularMinDiff / 720) * 20; // 0..20 pts por cercanía horaria exacta
+    const opQuadrant = Math.floor(opStartHour / 6);
+    const quadrantBonus = userQuadrant === opQuadrant ? 8 : 0; // +8 pts extra si coincide la misma franja del día
+    const timeBonus = proximityBonus + quadrantBonus;
+
+    return {
+      conflict: c,
+      totalScore: monthScore + acuteSameYearBonus + timeBonus,
+      monthBandDist,
+      timeBonus,
+      opStartFormatted: formatMonthDayEs(startDate),
+      opTimeBand: getTimeBandName(opStartHour),
+      sameTimeQuadrant: userQuadrant === opQuadrant,
+    };
   });
 
-  const primaryConflict = matchedConflicts[0];
-  const secondaryConflicts = matchedConflicts.slice(1);
+  scoredCandidates.sort((a, b) => b.totalScore - a.totalScore);
 
-  // Presidente exacto en funciones en ese minuto
+  const winner = scoredCandidates[0];
+  const primaryConflict = winner.conflict;
+  const otherYearConflicts = scoredCandidates.slice(1).map((s) => s.conflict);
+
   const sittingPresident =
     US_PRESIDENTS.find((p) => {
       const s = Date.parse(p.start);
@@ -225,23 +243,14 @@ export function calculateWarHoroscope({ birthDate, birthTime = '12:00', offsetHo
       return birthUtcMs >= s && birthUtcMs <= e;
     }) || { name: primaryConflict.president.split('/')[0].trim(), party: 'Histórico' };
 
-  // Casa astral-táctica según la hora local de nacimiento (0..23 -> 0..11)
   const houseIndex = Math.min(11, Math.max(0, Math.floor(hour / 2)));
   const tacticalHouse = TACTICAL_HOUSES[houseIndex];
 
-  // Días que llevaba activa la operación principal al momento de nacer
-  const primaryStartMs = Date.parse(primaryConflict.start);
-  const elapsedMs = Math.max(0, birthUtcMs - primaryStartMs);
-  const daysElapsed = Math.floor(elapsedMs / (1000 * 60 * 60 * 24)) + 1;
-  const hoursElapsed = Math.floor(elapsedMs / (1000 * 60 * 60));
-
-  // Coordenadas astrales decorativas pero deterministas según fecha y hora
   const degSolar = ((day * 11 + hour * 15 + minute) % 360).toFixed(1);
   const degAsc = ((month * 29 + hour * 14 + minute * 3) % 360).toFixed(1);
 
-  // Lista única de países bajo intervención simultánea
   const allCountriesSet = new Set();
-  matchedConflicts.forEach((c) => {
+  candidates.forEach((c) => {
     c.country
       .split(/,| y | e |\//)
       .map((s) => s.trim())
@@ -252,30 +261,32 @@ export function calculateWarHoroscope({ birthDate, birthTime = '12:00', offsetHo
   return {
     input: {
       birthDate,
+      birthYear: year,
       birthTime: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
-      offsetHours,
+      userTimeBand: getTimeBandName(hour),
       formattedBirthDate: new Intl.DateTimeFormat('es-ES', {
         day: 'numeric',
         month: 'long',
         year: 'numeric',
         timeZone: 'UTC',
       }).format(new Date(Date.UTC(year, month - 1, day))),
-      pentagonTime: formatPentagonTime(birthUtcDate),
     },
     primaryConflict,
-    secondaryConflicts,
-    allMatchedConflicts: matchedConflicts,
+    otherYearConflicts,
     simultaneousCountries: Array.from(allCountriesSet),
     sittingPresident,
     tacticalHouse,
-    doctrine: getDoctrineByYear(year),
-    daysElapsed,
-    hoursElapsed,
     isNearestFallback,
+    matchInfo: {
+      yearTotalOperations: candidates.length,
+      opStartFormatted: winner.opStartFormatted,
+      opTimeBand: winner.opTimeBand,
+      timeBonusApplied: Math.round(winner.timeBonus),
+      sameTimeQuadrant: winner.sameTimeQuadrant,
+    },
     astroCoords: {
       solarDegree: `${degSolar}°`,
       ascendantDegree: `${degAsc}°`,
-      pentagonAzimuth: `38°52'15"N 77°03'21"W`,
     },
   };
 }

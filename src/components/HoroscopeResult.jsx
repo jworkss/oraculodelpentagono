@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, FileText, Landmark, Layers } from 'lucide-react';
+import { Clock, Compass, FileText, Landmark, Sparkles } from 'lucide-react';
 
 function formatRangeDate(isoString) {
   if (isoString.startsWith('2026-12-31')) return 'Presente';
@@ -20,52 +20,70 @@ export default function HoroscopeResult({ result }) {
   const {
     input,
     primaryConflict,
-    simultaneousCountries,
+    otherYearConflicts,
     sittingPresident,
     tacticalHouse,
+    matchInfo,
   } = result;
 
   const shortAscendant = tacticalHouse.ascendant.split('(')[0].trim();
 
   return (
     <article className="horoscope-card" aria-live="polite">
-      <div className="card-date-line">
-        ✦ {input.formattedBirthDate} · {input.birthTime} hs ✦
+      {/* Encabezado Hero con bandera en segundo plano (marca de agua sutil) */}
+      <div className="result-hero-stage">
+        <div className="bg-flag-watermark" aria-hidden="true">
+          {primaryConflict.flag}
+        </div>
+
+        <div className="card-date-line">
+          ✦ {input.formattedBirthDate} · {input.birthTime} hs ✦
+        </div>
+
+        {/* 1. Protagonista inicial: "Cuando naciste, EE. UU..." */}
+        <p className="lead-when-born">Cuando naciste, EE. UU. ejecutaba:</p>
+
+        {/* 2. Aún más grande: Nombre de la Operación */}
+        <h2 className="operation-hero-title">{primaryConflict.operation}</h2>
+
+        {/* 3. En segundo plano: Bandera y nombre del país intervenido */}
+        <div className="country-second-plane">
+          <span className="country-flag-subtle" role="img" aria-label={primaryConflict.country}>
+            {primaryConflict.flag}
+          </span>
+          <span className="country-name-subtle">
+            País intervenido: <strong>{primaryConflict.country}</strong>
+          </span>
+        </div>
       </div>
 
-      <div className="flag-circle" role="img" aria-label={primaryConflict.country}>
-        {primaryConflict.flag}
-      </div>
-
-      <span className="target-kicker">CUANDO NACISTE, EE. UU. ATACABA O INTERVENÍA EN:</span>
-      <h2 className="country-heading">{primaryConflict.country}</h2>
-      <p className="operation-subtitle">{primaryConflict.operation}</p>
+      {/* Explicación de franja de meses + plus de franja horaria cuando ese año tuvo varias operaciones */}
+      {matchInfo.yearTotalOperations > 1 && (
+        <div className="astro-band-match">
+          <Sparkles size={14} />
+          <span>
+            En <strong>{input.birthYear}</strong> hubo <strong>{matchInfo.yearTotalOperations} operaciones</strong> de EE. UU.: te corresponde esta por tu{' '}
+            <strong>franja de meses más cercana a su inicio ({matchInfo.opStartFormatted})</strong> + plus de tu{' '}
+            <strong>franja horaria ({input.birthTime} hs)</strong>.
+          </span>
+        </div>
+      )}
 
       {/* Metadatos breves de horóscopo */}
       <div className="mini-pills">
         <span className="mini-pill">
           <Compass size={14} />
-          Ascendente ({input.birthTime}): <strong>{shortAscendant}</strong>
+          Ascendente: <strong>{shortAscendant}</strong>
+        </span>
+        <span className="mini-pill">
+          <Clock size={14} />
+          Franja: <strong>{input.userTimeBand.split(' ')[0]}</strong>
         </span>
         <span className="mini-pill">
           <Landmark size={14} />
-           Casa Blanca: <strong>{sittingPresident.name}</strong>
+          Casa Blanca: <strong>{sittingPresident.name}</strong>
         </span>
       </div>
-
-      {simultaneousCountries.length > 1 && (
-        <div className="multi-fronts-note">
-          <Layers size={15} />
-          <span>
-            Al mismo tiempo también intervenía en:{' '}
-            <strong>
-              {simultaneousCountries
-                .filter((c) => !primaryConflict.country.includes(c))
-                .join(', ') || simultaneousCountries.join(', ')}
-            </strong>
-          </span>
-        </div>
-      )}
 
       {/* Bloque 1: Sátira Horóscopo */}
       <blockquote className="horoscope-quote">
@@ -86,6 +104,14 @@ export default function HoroscopeResult({ result }) {
         <p className="impact-text">
           <strong>Consecuencias:</strong> {primaryConflict.impact}
         </p>
+
+        {otherYearConflicts.length > 0 && (
+          <p className="other-ops-line">
+            <strong>Otras operaciones activas ese año ({input.birthYear}):</strong>{' '}
+            {otherYearConflicts.map((c) => `${c.operation} (${c.country})`).join(' · ')}
+          </p>
+        )}
+
         <span className="source-caption">Fuente: {primaryConflict.source}</span>
       </div>
     </article>

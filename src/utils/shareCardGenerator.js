@@ -42,7 +42,10 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
 }
 
 /**
- * Genera una imagen limpia y fácil de leer para Historia (9:16) o Post (4:5).
+ * Genera tarjeta HD (Historia 9:16 o Post 4:5) con la nueva jerarquía visual:
+ * 1) "Cuando nací, EE. UU. ejecutaba:" (protagonista)
+ * 2) Nombre de la Operación (AÚN MÁS GRANDE, elemento principal)
+ * 3) Bandera y país intervenido en segundo plano
  */
 export async function generateHoroscopeCardImage(result, format = 'story') {
   const isStory = format === 'story';
@@ -62,7 +65,7 @@ export async function generateHoroscopeCardImage(result, format = 'story') {
   canvas.height = H;
   const ctx = canvas.getContext('2d');
 
-  // Fondo nocturno limpio
+  // Fondo nocturno astral
   const bg = ctx.createRadialGradient(W * 0.5, H * 0.3, 40, W * 0.5, H * 0.5, H * 0.85);
   bg.addColorStop(0, '#161430');
   bg.addColorStop(0.55, '#0a0c1a');
@@ -80,15 +83,25 @@ export async function generateHoroscopeCardImage(result, format = 'story') {
     ctx.fill();
   }
 
-  // Círculo astral sutil
-  const circleY = isStory ? 520 : 380;
-  ctx.strokeStyle = 'rgba(229, 184, 92, 0.18)';
+  const { primaryConflict, sittingPresident, tacticalHouse } = result;
+
+  // Círculo astral + Bandera gigante difuminada en SEGUNDO PLANO (marca de agua de fondo)
+  const heroCenterY = isStory ? 470 : 355;
+  ctx.strokeStyle = 'rgba(229, 184, 92, 0.16)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.arc(W / 2, circleY, isStory ? 230 : 185, 0, Math.PI * 2);
+  ctx.arc(W / 2, heroCenterY, isStory ? 235 : 185, 0, Math.PI * 2);
   ctx.stroke();
 
-  // Marco dorado limpio
+  ctx.save();
+  ctx.globalAlpha = 0.08;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = isStory ? '260px sans-serif' : '210px sans-serif';
+  ctx.fillText(primaryConflict.flag || '🦅', W / 2, heroCenterY);
+  ctx.restore();
+
+  // Marco dorado
   ctx.strokeStyle = 'rgba(229, 184, 92, 0.5)';
   ctx.lineWidth = 3;
   drawRoundedRect(ctx, 44, 44, W - 88, H - 88, 28);
@@ -97,55 +110,60 @@ export async function generateHoroscopeCardImage(result, format = 'story') {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  // Encabezado
-  let y = isStory ? 135 : 105;
+  // Encabezado + Fecha y Hora
+  let y = isStory ? 130 : 100;
   ctx.fillStyle = '#e5b85c';
   ctx.font = '600 22px "JetBrains Mono", monospace';
   ctx.fillText('✦ ORÁCULO DEL PENTÁGONO ✦', W / 2, y);
 
-  y += isStory ? 56 : 46;
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+  y += isStory ? 52 : 42;
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(`${result.input.formattedBirthDate} · ${result.input.birthTime} hs`, W / 2, y);
 
-  // Bandera + País
-  const { primaryConflict, sittingPresident, tacticalHouse } = result;
-  y = isStory ? 405 : 285;
-  ctx.font = isStory ? '108px sans-serif' : '84px sans-serif';
-  ctx.fillText(primaryConflict.flag || '🦅', W / 2, y);
+  // 1. Protagonista inicial: "Cuando nací, EE. UU. ejecutaba:"
+  y = isStory ? 335 : 245;
+  ctx.fillStyle = '#fca5a5';
+  ctx.font = isStory ? '700 36px "Plus Jakarta Sans", sans-serif' : '700 31px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Cuando nací, EE. UU. ejecutaba:', W / 2, y);
 
-  y += isStory ? 96 : 74;
-  ctx.fillStyle = '#f87171';
-  ctx.font = '600 21px "JetBrains Mono", monospace';
-  ctx.fillText('CUANDO NACÍ, EE. UU. ATACABA / INTERVENÍA EN:', W / 2, y);
-
-  y += isStory ? 74 : 60;
+  // 2. MÁS GRANDE QUE ESO: Nombre de la Operación
+  y += isStory ? 90 : 72;
   ctx.fillStyle = '#fff8e7';
-  ctx.font = isStory ? '800 66px "Cinzel", serif' : '800 54px "Cinzel", serif';
-  const countryLines = wrapCanvasText(ctx, primaryConflict.country.toUpperCase(), W - 160, 2);
-  countryLines.forEach((line) => {
-    ctx.fillText(line, W / 2, y);
-    y += isStory ? 74 : 60;
-  });
-
-  ctx.fillStyle = '#e5b85c';
-  ctx.font = isStory ? '600 31px "Cormorant Garamond", serif' : '600 27px "Cormorant Garamond", serif';
-  const opLines = wrapCanvasText(ctx, primaryConflict.operation, W - 170, 2);
+  const opUpper = primaryConflict.operation.toUpperCase();
+  const baseOpSize = opUpper.length > 30 ? (isStory ? 54 : 46) : isStory ? 66 : 54;
+  ctx.font = `800 ${baseOpSize}px "Cinzel", serif`;
+  const opLines = wrapCanvasText(ctx, opUpper, W - 150, 3);
   opLines.forEach((line) => {
     ctx.fillText(line, W / 2, y);
-    y += isStory ? 38 : 32;
+    y += isStory ? 72 : 58;
   });
 
+  // 3. EN SEGUNDO PLANO: Bandera y nombre del país intervenido
+  y += isStory ? 14 : 8;
+  const secondPlaneText = `${primaryConflict.flag || ''}  País intervenido: ${primaryConflict.country}`.trim();
+  ctx.font = isStory ? '500 25px "Plus Jakarta Sans", sans-serif' : '500 22px "Plus Jakarta Sans", sans-serif';
+  const pillW = Math.min(W - 160, ctx.measureText(secondPlaneText).width + 54);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+  drawRoundedRect(ctx, (W - pillW) / 2, y - 24, pillW, 48, 24);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillText(secondPlaneText, W / 2, y + 1);
+
   // Línea de Ascendente + Presidente
-  y += isStory ? 26 : 16;
+  y += isStory ? 66 : 48;
   const shortAsc = tacticalHouse.ascendant.split('(')[0].trim();
-  ctx.fillStyle = '#f8dfa1';
+  ctx.fillStyle = '#e5b85c';
   ctx.font = '500 21px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(`Ascendente: ${shortAsc}  ·  Presidente: ${sittingPresident.name}`, W / 2, y);
+  ctx.fillText(`Ascendente (${result.input.birthTime}): ${shortAsc}  ·  Casa Blanca: ${sittingPresident.name}`, W / 2, y);
 
   // Caja 1: Sátira Horóscopo
-  y += isStory ? 66 : 42;
-  const quoteH = isStory ? 275 : 195;
+  y += isStory ? 60 : 40;
+  const quoteH = isStory ? 280 : 195;
   ctx.fillStyle = 'rgba(229, 184, 92, 0.09)';
   drawRoundedRect(ctx, 84, y, W - 168, quoteH, 22);
   ctx.fill();
@@ -160,16 +178,16 @@ export async function generateHoroscopeCardImage(result, format = 'story') {
   ctx.fillStyle = '#ffffff';
   ctx.font = isStory
     ? 'italic 600 32px "Cormorant Garamond", serif'
-    : 'italic 600 27px "Cormorant Garamond", serif';
+    : 'italic 600 26px "Cormorant Garamond", serif';
   const quoteLines = wrapCanvasText(ctx, `“${primaryConflict.horoscopeSatire}”`, W - 230, isStory ? 4 : 3);
-  let qy = y + (isStory ? 96 : 82);
+  let qy = y + (isStory ? 96 : 80);
   quoteLines.forEach((line) => {
     ctx.fillText(line, W / 2, qy);
     qy += isStory ? 42 : 34;
   });
 
-  // Caja 2: Dato Histórico Real (en Story completo, en Post resumido)
-  y += quoteH + (isStory ? 36 : 22);
+  // Caja 2: Dato Histórico Real
+  y += quoteH + (isStory ? 34 : 20);
   const histH = isStory ? 265 : 165;
   ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
   drawRoundedRect(ctx, 84, y, W - 168, histH, 22);
@@ -182,17 +200,17 @@ export async function generateHoroscopeCardImage(result, format = 'story') {
   ctx.fillText('📂 HISTORIA REAL VERIFICADA', W / 2, y + 36);
 
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = isStory ? '400 24px "Plus Jakarta Sans", sans-serif' : '400 21px "Plus Jakarta Sans", sans-serif';
+  ctx.font = isStory ? '400 24px "Plus Jakarta Sans", sans-serif' : '400 20px "Plus Jakarta Sans", sans-serif';
   const histLines = wrapCanvasText(ctx, primaryConflict.summary, W - 230, isStory ? 4 : 3);
-  let hy = y + (isStory ? 84 : 72);
+  let hy = y + (isStory ? 84 : 70);
   histLines.forEach((line) => {
     ctx.fillText(line, W / 2, hy);
-    hy += isStory ? 36 : 29;
+    hy += isStory ? 36 : 28;
   });
 
   // Footer con link de la web
-  const footerH = isStory ? 130 : 104;
-  const footerY = H - 84 - footerH;
+  const footerH = isStory ? 128 : 100;
+  const footerY = H - 82 - footerH;
   ctx.fillStyle = 'rgba(229, 184, 92, 0.22)';
   drawRoundedRect(ctx, 84, footerY, W - 168, footerH, 20);
   ctx.fill();
@@ -202,7 +220,7 @@ export async function generateHoroscopeCardImage(result, format = 'story') {
 
   ctx.fillStyle = '#fef3c7';
   ctx.font = isStory ? '600 21px "Plus Jakarta Sans", sans-serif' : '600 18px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('DESCUBRE EL TUYO EN:', W / 2, footerY + (isStory ? 42 : 34));
+  ctx.fillText('DESCUBRE EL TUYO EN:', W / 2, footerY + (isStory ? 42 : 33));
 
   const domainLabel = getDisplayDomain();
   let urlSize = isStory ? 30 : 25;
@@ -212,7 +230,7 @@ export async function generateHoroscopeCardImage(result, format = 'story') {
     ctx.font = `700 ${urlSize}px "JetBrains Mono", monospace`;
   }
   ctx.fillStyle = '#ffffff';
-  ctx.fillText(domainLabel, W / 2, footerY + (isStory ? 88 : 72));
+  ctx.fillText(domainLabel, W / 2, footerY + (isStory ? 88 : 70));
 
   const dataUrl = canvas.toDataURL('image/png');
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));

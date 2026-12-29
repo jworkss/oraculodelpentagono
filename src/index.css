@@ -217,16 +217,17 @@ body {
   filter: brightness(1.05);
 }
 
-/* Tarjeta única de resultado */
+/* Tarjeta única de resultado con nueva jerarquía */
 .horoscope-card {
   margin-top: 1.8rem;
-  background: linear-gradient(165deg, rgba(20, 19, 42, 0.95), rgba(10, 12, 25, 0.97));
+  background: linear-gradient(165deg, rgba(20, 19, 42, 0.96), rgba(10, 12, 25, 0.98));
   border: 1.5px solid rgba(229, 184, 92, 0.48);
   border-radius: 22px;
-  padding: 1.9rem 1.5rem;
+  padding: 2rem 1.5rem 1.8rem;
   text-align: center;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   animation: fadeUp 0.4s ease-out;
+  overflow: hidden;
 }
 
 @keyframes fadeUp {
@@ -240,49 +241,118 @@ body {
   }
 }
 
+.result-hero-stage {
+  position: relative;
+  padding: 0.4rem 0 1.2rem;
+}
+
+/* Bandera difuminada en segundo plano (fondo) */
+.bg-flag-watermark {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 9.5rem;
+  line-height: 1;
+  opacity: 0.08;
+  filter: blur(1.5px);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
 .card-date-line {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--gold-soft);
-  margin-bottom: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
 }
 
-.flag-circle {
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 0.85rem;
-  border-radius: 50%;
-  background: rgba(229, 184, 92, 0.14);
-  border: 1px solid var(--gold-border);
-  display: flex;
+/* 1. Protagonista inicial: "Cuando naciste, EE. UU. ejecutaba:" */
+.lead-when-born {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 2.9vw, 1.45rem);
+  font-weight: 700;
+  color: #fca5a5;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.45rem;
+}
+
+/* 2. MÁS GRANDE: Nombre de la Operación */
+.operation-hero-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 5.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  background: linear-gradient(180deg, #fffdf9 0%, #f8dfa1 65%, #e5b85c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 8px 30px rgba(229, 184, 92, 0.18);
+  margin-bottom: 0.95rem;
+}
+
+/* 3. En segundo plano: Bandera y nombre del país intervenido */
+.country-second-plane {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.country-flag-subtle {
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+.country-name-subtle strong {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.astro-band-match {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.7rem;
+  gap: 0.48rem;
+  max-width: 560px;
+  margin: 0 auto 1rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(229, 184, 92, 0.07);
+  border: 1px solid rgba(229, 184, 92, 0.22);
+  font-size: 0.79rem;
+  color: #cbd5e1;
+  line-height: 1.45;
 }
 
-.target-kicker {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  color: var(--red-soft);
-  margin-bottom: 0.3rem;
-}
-
-.country-heading {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4.5vw, 2.55rem);
-  color: #fff8e7;
-  line-height: 1.15;
-  margin-bottom: 0.3rem;
-}
-
-.operation-subtitle {
-  font-family: var(--font-serif);
-  font-size: 1.28rem;
-  font-weight: 600;
+.astro-band-match svg {
   color: var(--gold);
-  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.astro-band-match strong {
+  color: var(--gold-soft);
+}
+
+.other-ops-line {
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.82rem !important;
+  color: #94a3b8 !important;
 }
 
 .mini-pills {
